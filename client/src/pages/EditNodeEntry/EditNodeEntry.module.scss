@@ -439,15 +439,20 @@
     min-height: 58vh;
   }
 
-  // Free editor space above the keyboard — Save bar is unreachable while typing anyway.
+  // Free editor space above the keyboard while typing in the body.
+  // Keep the title row if it has focus — hiding it immediately blurs the input.
+  // Keep the same top inset as rest so the editor stays below the side nav arrows.
   :global(html[data-nyt-keyboard='open']) {
-    .bottomBar,
-    .topContainer {
+    .bottomBar {
+      display: none;
+    }
+
+    .topContainer:not(:focus-within) {
       display: none;
     }
 
     .wrapper {
-      padding-top: 0.5rem;
+      padding-top: 4rem;
     }
 
     .connectionLinesWrapper {
