@@ -164,6 +164,8 @@
   em,
   i {
     font-style: italic;
+    // Body copy is weight 200 — don't let italics jump to a heavier loaded face.
+    font-weight: inherit;
   }
 
   u {
