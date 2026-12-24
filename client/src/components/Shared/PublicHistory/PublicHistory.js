@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux'
 import classNames from 'classnames'
 import extractTextFromHTML from '@utils/extractTextFromHTML'
+import formatHistoryDate from '@utils/formatHistoryDate'
 import SmallSpinner from '@components/Shared/SmallSpinner/SmallSpinner'
 import { fetchPublicEntryContents } from '@redux/reducers/currentEntryReducer'
 import styles from './PublicHistory.module.scss'
@@ -59,9 +60,7 @@ const PublicHistory = ({ entryId, userId, isExpanded, onVersionSelect }) => {
     }
   }
 
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleString()
-  }
+  const formatDate = formatHistoryDate
 
   const getVersionPreview = (content) => {
     const textContent = extractTextFromHTML(content)

@@ -10,6 +10,7 @@ import { setContent, setWordCount } from '@redux/reducers/currentEntryReducer'
 import axiosInstance from '@utils/axiosInstance'
 import extractTextFromHTML from '@utils/extractTextFromHTML'
 import calculateWordCount from '@utils/calculateWordCount'
+import formatHistoryDate from '@utils/formatHistoryDate'
 import { showToast } from '@utils/toast'
 
 // Components
@@ -260,9 +261,7 @@ const History = () => {
     return lcs(oldWords, newWords)
   }
 
-  const formatDate = (dateString) => {
-    return new Date(dateString).toLocaleString()
-  }
+  const formatDate = formatHistoryDate
 
   const getVersionPreview = (content) => {
     const textContent = extractTextFromHTML(content)

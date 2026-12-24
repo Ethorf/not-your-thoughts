@@ -25,6 +25,12 @@
   margin: 0;
   box-sizing: $main-text-box-sizing;
 
+  em,
+  i {
+    font-style: italic;
+    font-weight: inherit;
+  }
+
   > p {
     font-weight: 200;
     font-size: $main-text-font-size;

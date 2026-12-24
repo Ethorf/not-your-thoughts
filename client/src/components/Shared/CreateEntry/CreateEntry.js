@@ -30,6 +30,7 @@ import {
   autosaveCurrentEntryIfNeeded,
 } from '@redux/reducers/currentEntryReducer'
 import { createConnection } from '@redux/reducers/connectionsReducer'
+import { closeSidebar } from '@redux/reducers/sidebarReducer'
 import { ENTRY_TYPES } from '@constants/entryTypes'
 import calculateWordCount from '@utils/calculateWordCount'
 import { registerQuillSelectionTracking } from '@utils/captureEditorSelection'
@@ -821,6 +822,35 @@ const CreateEntry = ({ entryType, fillHeight = false }) => {
     }
   }, [entryType, entryId])
 
+  // Clicking/focusing the editor while the sidebar is open should dismiss it.
+  useEffect(() => {
+    if (!quillRef.current) {
+      return undefined
+    }
+
+    const quill = quillRef.current.getEditor()
+    const editorRoot = quill?.root
+    if (!editorRoot) {
+      return undefined
+    }
+
+    const dismissSidebarForEditor = () => {
+      if (sidebarOpen) {
+        dispatch(closeSidebar())
+      }
+    }
+
+    editorRoot.addEventListener('mousedown', dismissSidebarForEditor)
+    editorRoot.addEventListener('touchstart', dismissSidebarForEditor)
+    editorRoot.addEventListener('focus', dismissSidebarForEditor)
+
+    return () => {
+      editorRoot.removeEventListener('mousedown', dismissSidebarForEditor)
+      editorRoot.removeEventListener('touchstart', dismissSidebarForEditor)
+      editorRoot.removeEventListener('focus', dismissSidebarForEditor)
+    }
+  }, [sidebarOpen, dispatch, entryId])
+
   useEffect(() => {
     const wasOpen = prevSidebarOpenRef.current
     prevSidebarOpenRef.current = sidebarOpen
@@ -831,9 +861,13 @@ const CreateEntry = ({ entryType, fillHeight = false }) => {
     }
 
     const quill = quillRef.current.getEditor()
+    const existingSelection = quill.getSelection()
     quill.focus()
-    const length = quill.getLength()
-    quill.setSelection(length, length)
+    // Keep the user's click position when they focused the editor to dismiss the sidebar.
+    if (!existingSelection) {
+      const length = quill.getLength()
+      quill.setSelection(length, 0)
+    }
   }, [sidebarOpen, isMobile])
 
   const activeSuggestionCandidate = suggestionMenu?.candidateId

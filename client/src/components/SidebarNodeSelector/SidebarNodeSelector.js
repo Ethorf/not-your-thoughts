@@ -66,7 +66,14 @@ function SidebarNodeSelector({ className }) {
   }
 
   const handleTargetInput = (event, ref) => {
-    ref.current.focus()
+    // Autofocus when the sidebar opens (empty synthetic call), or via shortcut.
+    // Never steal every keydown — that traps focus away from the editor.
+    const isSidebarOpenAutofocus = !event?.type
+    const isFocusShortcut = event?.metaKey && event?.shiftKey && event?.key === 'f'
+    if (!isSidebarOpenAutofocus && !isFocusShortcut) {
+      return
+    }
+    ref.current?.focus()
   }
 
   return (
